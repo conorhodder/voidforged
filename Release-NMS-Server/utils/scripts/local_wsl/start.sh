@@ -3,7 +3,9 @@
 # WSL uses mirrored networking (~/.wslconfig on Windows), so the server is at 127.0.0.1.
 # To let other PCs on your LAN connect, start with:  ADDRESS=<this PC's LAN IP> ./start.sh
 SRV="$(cd "$(dirname "$0")" && pwd)"; cd "$SRV"
-ZONES="${ZONES:-4}"
+# Empty zones stay loaded for 10 minutes (zone.shutdowndelay), so each zone visited in that time keeps a slot.
+# 12 slots covers a session of zoning around; raise it with  ZONES=20 ./start.sh
+ZONES="${ZONES:-12}"
 export ADDRESS="${ADDRESS:-127.0.0.1}"
 
 # The address world hands to clients for world and zone connections

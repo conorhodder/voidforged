@@ -130,7 +130,7 @@ stops everything.
 
 The first start takes a few minutes: world backs up the database to `backups/` and applies the server's
 schema updates before the zones start. `start.sh` waits for world before it launches the zones.
-`ZONES=8 ./start.sh` starts more zone processes (default 4). `ADDRESS=<LAN IP> ./start.sh` lets other PCs
+`ZONES=20 ./start.sh` starts more zone processes (default 12; an empty zone stays loaded for 10 minutes and keeps its process, so "All zone servers are taken" means raise this). `ADDRESS=<LAN IP> ./start.sh` lets other PCs
 on your network connect.
 
 Logs are in `~/voidforged-server/logs/` (`world.out`, `zone_N.out`, `loginserver.out`).
