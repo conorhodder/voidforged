@@ -60,8 +60,8 @@ DROP TEMPORARY TABLE sb_zone;
 
 -- The zone's own population and doors, copied to version 61 (same spawngroups and respawn times)
 CREATE TEMPORARY TABLE sb_sp SELECT * FROM spawn2 WHERE zone = 'sebilis' AND version = 0;
-UPDATE sb_sp SET id = NULL, version = 61;
 ALTER TABLE sb_sp MODIFY id INT NULL;
+UPDATE sb_sp SET id = NULL, version = 61;
 INSERT INTO spawn2 SELECT * FROM sb_sp;
 DROP TEMPORARY TABLE sb_sp;
 
