@@ -68,6 +68,8 @@ It has no accounts, characters or other player data. To build a fresh server, im
 over it. Refresh the snapshot with `python Release-NMS-Server/utils/scripts/dump_content.py` (MariaDB's
 `bin` folder on PATH) and commit the new zip.
 
+To run a local server on Windows without Visual Studio (built and run inside WSL, with the client or Hailstone connecting to 127.0.0.1), see [`Release-NMS-Server/utils/scripts/local_wsl/README.md`](Release-NMS-Server/utils/scripts/local_wsl/README.md).
+
 The base setup (quests, client data files, client add-on) is the same as the NMS release; see [`Release-NMS-Server/README.md`](Release-NMS-Server/README.md) and
 [`Release-NMS-Client/README.md`](Release-NMS-Client/README.md).
 
