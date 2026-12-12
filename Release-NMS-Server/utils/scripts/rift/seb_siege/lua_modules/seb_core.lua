@@ -99,6 +99,9 @@ end
 -- scaling: every NPC in the instance (zone mobs respawn, so this runs on a sweep)
 -- ----------------------------------------------------------------------------
 function seb.scale(npc, is_boss)
+    -- eq.spawn2 hands back a Mob; the loot calls below are NPC-only
+    if not npc:IsNPC() then return end
+    npc = npc:CastToNPC()
     if npc:GetEntityVariable("seb_scaled") == "1" then return end
     npc:SetEntityVariable("seb_scaled", "1")
     -- no loot anywhere in Seb (user 2026-12-10): no items, no coin, no loot-window rolls
