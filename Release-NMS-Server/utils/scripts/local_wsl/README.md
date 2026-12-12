@@ -164,10 +164,16 @@ Host=127.0.0.1:5999
 
 ### Hailstone
 
-Put Hailstone in its own folder inside the client folder (for example `client\hailstone\`). On its first
-start, a fresh Hailstone reads the `eqhost.txt` of the EverQuest folder it is installed in and creates a
-saved server from it. Otherwise, on the login screen add a server with host `127.0.0.1` and port `5999`.
-Enable the **nms** add-on (personal loot, vault, waypoints, pets).
+On Hailstone's login screen, add a server with host `127.0.0.1` and port `5999` (a fresh Hailstone installed
+inside the client folder creates it on its own from that folder's `eqhost.txt`). Point Hailstone's asset folder
+at the Voidforged client folder, so it reads the data files exported above.
+
+Use the **Voidforged** add-on (rifts, dynamic items, personal loot, the vault, waypoints, pets) and leave the
+**nms** add-on off. The Voidforged add-on switches on only when the world is named exactly `Voidforged`, which
+is why `make_config.sh` sets `longname` to that. Until it switches on, nothing answers the server's client
+check: you get "You are not using the latest New Multiclass Server client" every few seconds, are moved to the
+Bazaar, and the Bazaar's Magic Map (the waypoint window) does nothing. When it is on, chat says
+"Voidforged server integration active".
 
 ### Account
 
@@ -210,4 +216,5 @@ Then restart the server. If the pull changed the content snapshot or added SQL, 
 | Zones exit with "Database is not up to date" | World hasn't finished its schema updates. `start.sh` waits for it; if starting by hand, start world first |
 | `start.sh`: "MariaDB is not running" | `wsl -d Ubuntu -u root systemctl start mariadb` |
 | Client stalls at the server list or on entering the world | Check `wslinfo --networking-mode` says `mirrored`, and `eqhost.txt` says `127.0.0.1:5999` |
+| "You are not using the latest New Multiclass Server client" in Hailstone | The Voidforged add-on is off or idle. Check the world's `longname` in `eqemu_config.json` is exactly `Voidforged`, restart the server, and turn the add-on on |
 | `export_client_files` "Unable to open export/..." | Run it from `~/voidforged-server` (`deploy.sh` creates `export/`) |

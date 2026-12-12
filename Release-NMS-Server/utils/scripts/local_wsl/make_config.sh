@@ -8,7 +8,7 @@ my $db = { host=>"127.0.0.1", port=>"3306", db=>"voidforged", username=>"voidfor
 my $c = { server => {
   zones => { defaultstatus=>"0", ports=>{ low=>"7000", high=>"7400" } },
   database => $db, qsdatabase => $db,
-  world => { shortname=>"voidforged", longname=>"Voidforged (local)", address=>"127.0.0.1", localaddress=>"127.0.0.1",
+  world => { shortname=>"voidforged", longname=>"Voidforged", address=>"127.0.0.1", localaddress=>"127.0.0.1",
     key=>$ENV{KEY}, loginserver1=>{ host=>"127.0.0.1", port=>"5998", account=>"", password=>"", legacy=>"0" },
     tcp=>{ ip=>"127.0.0.1", port=>"9001" }, telnet=>{ ip=>"127.0.0.1", port=>"9000", enabled=>"true" },
     http=>{ port=>"9080", enabled=>"false", mimefile=>"mime.types" } },
